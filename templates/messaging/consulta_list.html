@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Lista de Consultas</h1>
+<div class="actions">
+    <a href="{% url 'consulta_create' %}" class="btn">Crear Consulta</a>
+</div>
+<div class="list">
+    {% for consulta in page_obj %}
+        <div class="item">
+            <h3>Consulta #{{ consulta.id }}</h3>
+            <p><strong>Cliente:</strong> {{ consulta.cliente }}</p>
+            {% if consulta.tecnico %}
+                <p><strong>Técnico:</strong> {{ consulta.tecnico }}</p>
+            {% endif %}
+            <p><strong>Mensaje:</strong> {{ consulta.mensaje|truncatewords:20 }}</p>
+            <p><strong>Fecha:</strong> {{ consulta.fecha_consulta|date:"d/m/Y H:i" }}</p>
+            {% if consulta.respuesta %}
+                <p><strong>Respuesta:</strong> {{ consulta.respuesta|truncatewords:20 }}</p>
+                <p><strong>Fecha Respuesta:</strong> {{ consulta.fecha_respuesta|date:"d/m/Y H:i" }}</p>
+            {% else %}
+                <p><strong>Estado:</strong> Sin respuesta</p>
+                <a href="{% url 'consulta_respond' consulta.id %}" class="btn">Responder</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No hay consultas registradas.</p>
+    {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

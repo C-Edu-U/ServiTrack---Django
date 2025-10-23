@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Servicio #{{ servicio.id }}</h1>
+<div class="detail">
+    <p><strong>Cliente:</strong> {{ servicio.cliente }}</p>
+    <p><strong>Técnico:</strong> {{ servicio.tecnico }}</p>
+    <p><strong>Equipo:</strong> {{ servicio.equipo }}</p>
+    <p><strong>Tipo de Servicio:</strong> {{ servicio.tipo_servicio }}</p>
+    <p><strong>Estado:</strong> {{ servicio.estado }}</p>
+    <p><strong>Fecha de Solicitud:</strong> {{ servicio.fecha_solicitud|date:"d/m/Y H:i" }}</p>
+    {% if servicio.fecha_entrega %}
+        <p><strong>Fecha de Entrega:</strong> {{ servicio.fecha_entrega|date:"d/m/Y H:i" }}</p>
+    {% endif %}
+    {% if servicio.costo %}
+        <p><strong>Costo:</strong> ${{ servicio.costo }}</p>
+    {% endif %}
+    {% if servicio.descripcion_trabajo %}
+        <p><strong>Descripción del Trabajo:</strong></p>
+        <p>{{ servicio.descripcion_trabajo }}</p>
+    {% endif %}
+</div>
+<div class="actions">
+    {% if servicio.estado != 'CERRADO' %}
+        <form method="post" action="{% url 'servicio_change_status' servicio.id %}" style="display: inline;">
+            {% csrf_token %}
+            <select name="estado">
+                {% for estado_code, estado_name in servicio.ESTADOS %}
+                    <option value="{{ estado_code }}" {% if servicio.estado == estado_code %}selected{% endif %}>
+                        {{ estado_name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Cambiar Estado</button>
+        </form>
+        {% if servicio.estado != 'CERRADO' %}
+            <form method="post" action="{% url 'servicio_close' servicio.id %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Cerrar Servicio</button>
+            </form>
+        {% endif %}
+    {% endif %}
+    <a href="{% url 'servicio_list' %}" class="btn">Volver a la Lista</a>
+</div>
+{% endblock %}

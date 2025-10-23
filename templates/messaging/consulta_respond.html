@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Responder Consulta #{{ consulta.id }}</h1>
+<div class="detail">
+    <p><strong>Cliente:</strong> {{ consulta.cliente }}</p>
+    <p><strong>Fecha:</strong> {{ consulta.fecha_consulta|date:"d/m/Y H:i" }}</p>
+    <p><strong>Mensaje:</strong></p>
+    <div class="message-box">{{ consulta.mensaje }}</div>
+</div>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="respuesta">Respuesta:</label>
+        <textarea name="respuesta" id="respuesta" required></textarea>
+    </div>
+    <button type="submit">Enviar Respuesta</button>
+    <a href="{% url 'consulta_list' %}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

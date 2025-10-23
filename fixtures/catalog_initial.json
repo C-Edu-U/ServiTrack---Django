@@ -1,0 +1,82 @@
+[
+  {
+    "model": "catalog.tipocliente",
+    "pk": 1,
+    "fields": {
+      "nombre": "Consulta",
+      "descripcion": "Cliente que solo realiza consultas",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tipocliente",
+    "pk": 2,
+    "fields": {
+      "nombre": "Activo",
+      "descripcion": "Cliente activo que puede solicitar servicios",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 1,
+    "fields": {
+      "nombre": "Mantenimiento",
+      "descripcion": "Servicio de mantenimiento preventivo",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 2,
+    "fields": {
+      "nombre": "Reparación",
+      "descripcion": "Reparación de equipos dañados",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 3,
+    "fields": {
+      "nombre": "Instalación",
+      "descripcion": "Instalación de nuevos equipos",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 1,
+    "fields": {
+      "nombre": "Efectivo",
+      "descripcion": "Pago en efectivo",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 2,
+    "fields": {
+      "nombre": "Transferencia",
+      "descripcion": "Transferencia bancaria",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 3,
+    "fields": {
+      "nombre": "Tarjeta",
+      "descripcion": "Pago con tarjeta de crédito/débito",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  }
+]

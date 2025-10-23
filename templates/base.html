@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Registro de Servicios</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-left">
+            <a href="/" class="brand">Servicios</a>
+        </div>
+        <div class="nav-right">
+            <a href="/admin/">Admin</a>
+            {% if user.is_authenticated %}
+                <span class="user">{{ user.username }}</span>
+                <a href="/logout/">Salir</a>
+            {% else %}
+                <a href="/login/">Ingresar</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">&copy; {% now "Y" %} Servicios</footer>
+</body>
+</html>
+
+

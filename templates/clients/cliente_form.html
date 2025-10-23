@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if cliente %}Editar{% else %}Crear{% endif %} Cliente</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" name="nombre" id="nombre" value="{{ cliente.nombre|default:'' }}" required>
+    </div>
+    <div class="form-group">
+        <label for="apellido">Apellido:</label>
+        <input type="text" name="apellido" id="apellido" value="{{ cliente.apellido|default:'' }}" required>
+    </div>
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" value="{{ cliente.email|default:'' }}" required>
+    </div>
+    <div class="form-group">
+        <label for="telefono">Teléfono:</label>
+        <input type="text" name="telefono" id="telefono" value="{{ cliente.telefono|default:'' }}">
+    </div>
+    <div class="form-group">
+        <label for="direccion">Dirección:</label>
+        <textarea name="direccion" id="direccion">{{ cliente.direccion|default:'' }}</textarea>
+    </div>
+    <div class="form-group">
+        <label for="tipo">Tipo de Cliente:</label>
+        <select name="tipo" id="tipo" required>
+            {% for tipo in tipos %}
+                <option value="{{ tipo.id }}" {% if cliente.tipo.id == tipo.id %}selected{% endif %}>
+                    {{ tipo.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">{% if cliente %}Actualizar{% else %}Crear{% endif %}</button>
+    <a href="{% url 'cliente_list' %}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

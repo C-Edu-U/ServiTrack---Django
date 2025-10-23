@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Registrar Pago</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="servicio">Servicio:</label>
+        <select name="servicio" id="servicio" required>
+            <option value="">Seleccionar servicio</option>
+            {% for servicio in servicios %}
+                <option value="{{ servicio.id }}">
+                    #{{ servicio.id }} - {{ servicio.cliente }} - {{ servicio.estado }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="metodo">Método de Pago:</label>
+        <select name="metodo" id="metodo" required>
+            <option value="">Seleccionar método</option>
+            {% for metodo in metodos %}
+                <option value="{{ metodo.id }}">{{ metodo.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="monto">Monto:</label>
+        <input type="number" name="monto" id="monto" step="0.01" min="0" required>
+    </div>
+    <button type="submit">Registrar Pago</button>
+    <a href="{% url 'pago_list' %}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

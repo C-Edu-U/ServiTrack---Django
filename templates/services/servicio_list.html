@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Lista de Servicios</h1>
+<div class="filters">
+    <form method="get">
+        <select name="estado">
+            <option value="">Todos los estados</option>
+            {% for estado in estados %}
+                <option value="{{ estado }}" {% if current_estado == estado %}selected{% endif %}>{{ estado }}</option>
+            {% endfor %}
+        </select>
+        <select name="tecnico">
+            <option value="">Todos los técnicos</option>
+            {% for tecnico in tecnicos %}
+                <option value="{{ tecnico.id }}" {% if current_tecnico == tecnico.id %}selected{% endif %}>{{ tecnico }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+</div>
+<div class="actions">
+    <a href="{% url 'servicio_create' %}" class="btn">Crear Servicio</a>
+</div>
+<div class="list">
+    {% for servicio in page_obj %}
+        <div class="item">
+            <h3><a href="{% url 'servicio_detail' servicio.id %}">Servicio #{{ servicio.id }}</a></h3>
+            <p><strong>Cliente:</strong> {{ servicio.cliente }}</p>
+            <p><strong>Técnico:</strong> {{ servicio.tecnico }}</p>
+            <p><strong>Estado:</strong> {{ servicio.estado }}</p>
+            <p><strong>Fecha:</strong> {{ servicio.fecha_solicitud|date:"d/m/Y" }}</p>
+            {% if servicio.costo %}
+                <p><strong>Costo:</strong> ${{ servicio.costo }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No hay servicios registrados.</p>
+    {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

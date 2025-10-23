@@ -1,0 +1,366 @@
+[
+  {
+    "model": "catalog.tipocliente",
+    "pk": 1,
+    "fields": {
+      "nombre": "Consulta",
+      "descripcion": "Cliente que solo realiza consultas",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tipocliente",
+    "pk": 2,
+    "fields": {
+      "nombre": "Activo",
+      "descripcion": "Cliente que solicita servicios",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 1,
+    "fields": {
+      "nombre": "Mantenimiento",
+      "descripcion": "Limpieza interna y revisión de hardware",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 2,
+    "fields": {
+      "nombre": "Reparación",
+      "descripcion": "Reparación de fallas de hardware o software",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tiposervicio",
+    "pk": 3,
+    "fields": {
+      "nombre": "Instalación",
+      "descripcion": "Instalación de sistemas operativos o programas",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 1,
+    "fields": {
+      "nombre": "Efectivo",
+      "descripcion": "Pago directo en el local",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 2,
+    "fields": {
+      "nombre": "Transferencia",
+      "descripcion": "Transferencia bancaria",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.metodopago",
+    "pk": 3,
+    "fields": {
+      "nombre": "Tarjeta",
+      "descripcion": "Pago con tarjeta de crédito o débito",
+      "created_at": "2025-01-22T08:00:00Z",
+      "updated_at": "2025-01-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "clients.cliente",
+    "pk": 1,
+    "fields": {
+      "nombre": "Luis",
+      "apellido": "Vargas",
+      "email": "luis.vargas@example.com",
+      "telefono": "70012345",
+      "direccion": "Av. Cristo Redentor 245",
+      "tipo": 2,
+      "fecha_registro": "2025-10-20T10:00:00Z",
+      "created_at": "2025-10-20T10:00:00Z",
+      "updated_at": "2025-10-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "clients.cliente",
+    "pk": 2,
+    "fields": {
+      "nombre": "Carla",
+      "apellido": "Rojas",
+      "email": "carla.rojas@example.com",
+      "telefono": "70154321",
+      "direccion": "Av. Banzer 1020",
+      "tipo": 1,
+      "fecha_registro": "2025-10-20T11:00:00Z",
+      "created_at": "2025-10-20T11:00:00Z",
+      "updated_at": "2025-10-20T11:00:00Z"
+    }
+  },
+  {
+    "model": "clients.cliente",
+    "pk": 3,
+    "fields": {
+      "nombre": "Roberto",
+      "apellido": "Silva",
+      "email": "roberto.silva@example.com",
+      "telefono": "70298765",
+      "direccion": "Calle 15 de Abril 456",
+      "tipo": 2,
+      "fecha_registro": "2025-10-21T08:00:00Z",
+      "created_at": "2025-10-21T08:00:00Z",
+      "updated_at": "2025-10-21T08:00:00Z"
+    }
+  },
+  {
+    "model": "staff.tecnico",
+    "pk": 1,
+    "fields": {
+      "nombre": "Andrés",
+      "apellido": "Gutiérrez",
+      "especialidad": "Hardware",
+      "telefono": "73011223",
+      "email": "andres.gutierrez@servicios.com",
+      "activo": true,
+      "fecha_registro": "2025-10-20T09:00:00Z",
+      "created_at": "2025-10-20T09:00:00Z",
+      "updated_at": "2025-10-20T09:00:00Z"
+    }
+  },
+  {
+    "model": "staff.tecnico",
+    "pk": 2,
+    "fields": {
+      "nombre": "María",
+      "apellido": "Fernández",
+      "especialidad": "Software",
+      "telefono": "73022445",
+      "email": "maria.fernandez@servicios.com",
+      "activo": true,
+      "fecha_registro": "2025-10-20T09:30:00Z",
+      "created_at": "2025-10-20T09:30:00Z",
+      "updated_at": "2025-10-20T09:30:00Z"
+    }
+  },
+  {
+    "model": "staff.tecnico",
+    "pk": 3,
+    "fields": {
+      "nombre": "Carlos",
+      "apellido": "Mendoza",
+      "especialidad": "Redes",
+      "telefono": "73033667",
+      "email": "carlos.mendoza@servicios.com",
+      "activo": true,
+      "fecha_registro": "2025-10-20T10:00:00Z",
+      "created_at": "2025-10-20T10:00:00Z",
+      "updated_at": "2025-10-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "assets.equipo",
+    "pk": 1,
+    "fields": {
+      "cliente": 1,
+      "tipo_equipo": "Laptop",
+      "marca": "Dell",
+      "modelo": "Inspiron 14",
+      "numero_serie": "DL12345",
+      "descripcion_problema": "No enciende el equipo. Posible problema de fuente.",
+      "fecha_ingreso": "2025-10-21T08:00:00Z",
+      "created_at": "2025-10-21T08:00:00Z",
+      "updated_at": "2025-10-21T08:00:00Z"
+    }
+  },
+  {
+    "model": "assets.equipo",
+    "pk": 2,
+    "fields": {
+      "cliente": 1,
+      "tipo_equipo": "PC de escritorio",
+      "marca": "HP",
+      "modelo": "Pavilion 500",
+      "numero_serie": "HP98765",
+      "descripcion_problema": "Ruido excesivo en ventilador. Necesita limpieza.",
+      "fecha_ingreso": "2025-10-21T09:00:00Z",
+      "created_at": "2025-10-21T09:00:00Z",
+      "updated_at": "2025-10-21T09:00:00Z"
+    }
+  },
+  {
+    "model": "assets.equipo",
+    "pk": 3,
+    "fields": {
+      "cliente": 2,
+      "tipo_equipo": "Impresora",
+      "marca": "Canon",
+      "modelo": "PIXMA G3110",
+      "numero_serie": "CN45678",
+      "descripcion_problema": "No imprime correctamente. Líneas en la impresión.",
+      "fecha_ingreso": "2025-10-21T10:00:00Z",
+      "created_at": "2025-10-21T10:00:00Z",
+      "updated_at": "2025-10-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "assets.equipo",
+    "pk": 4,
+    "fields": {
+      "cliente": 3,
+      "tipo_equipo": "Laptop",
+      "marca": "Lenovo",
+      "modelo": "ThinkPad E15",
+      "numero_serie": "LN78901",
+      "descripcion_problema": "Pantalla con líneas verticales. Posible falla en cable o pantalla.",
+      "fecha_ingreso": "2025-10-22T08:00:00Z",
+      "created_at": "2025-10-22T08:00:00Z",
+      "updated_at": "2025-10-22T08:00:00Z"
+    }
+  },
+  {
+    "model": "services.servicio",
+    "pk": 1,
+    "fields": {
+      "cliente": 1,
+      "tecnico": 1,
+      "equipo": 1,
+      "tipo_servicio": 2,
+      "fecha_solicitud": "2025-10-21T09:30:00Z",
+      "estado": "EN_PROCESO",
+      "costo": "250.00",
+      "descripcion_trabajo": "Revisión de fuente y reemplazo de cargador. Diagnóstico completo del sistema.",
+      "created_at": "2025-10-21T09:30:00Z",
+      "updated_at": "2025-10-21T09:30:00Z"
+    }
+  },
+  {
+    "model": "services.servicio",
+    "pk": 2,
+    "fields": {
+      "cliente": 1,
+      "tecnico": 2,
+      "equipo": 2,
+      "tipo_servicio": 1,
+      "fecha_solicitud": "2025-10-22T08:30:00Z",
+      "fecha_entrega": "2025-10-22T16:00:00Z",
+      "estado": "FINALIZADO",
+      "costo": "120.00",
+      "descripcion_trabajo": "Limpieza interna completa, cambio de pasta térmica y optimización del sistema.",
+      "created_at": "2025-10-22T08:30:00Z",
+      "updated_at": "2025-10-22T16:00:00Z"
+    }
+  },
+  {
+    "model": "services.servicio",
+    "pk": 3,
+    "fields": {
+      "cliente": 2,
+      "tecnico": 2,
+      "equipo": 3,
+      "tipo_servicio": 2,
+      "fecha_solicitud": "2025-10-21T11:00:00Z",
+      "fecha_entrega": "2025-10-21T17:00:00Z",
+      "estado": "PAGADO",
+      "costo": "80.00",
+      "descripcion_trabajo": "Limpieza de cabezales y calibración de impresora. Reemplazo de cartuchos.",
+      "created_at": "2025-10-21T11:00:00Z",
+      "updated_at": "2025-10-21T17:00:00Z"
+    }
+  },
+  {
+    "model": "services.servicio",
+    "pk": 4,
+    "fields": {
+      "cliente": 3,
+      "tecnico": 1,
+      "equipo": 4,
+      "tipo_servicio": 2,
+      "fecha_solicitud": "2025-10-22T09:00:00Z",
+      "estado": "ASIGNADO",
+      "costo": "300.00",
+      "descripcion_trabajo": "Revisión de pantalla y posible reemplazo de cable flex.",
+      "created_at": "2025-10-22T09:00:00Z",
+      "updated_at": "2025-10-22T09:00:00Z"
+    }
+  },
+  {
+    "model": "payments.pago",
+    "pk": 1,
+    "fields": {
+      "servicio": 2,
+      "metodo": 1,
+      "monto": "120.00",
+      "fecha_pago": "2025-10-22T10:00:00Z",
+      "estado": "COMPLETADO",
+      "created_at": "2025-10-22T10:00:00Z",
+      "updated_at": "2025-10-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "payments.pago",
+    "pk": 2,
+    "fields": {
+      "servicio": 3,
+      "metodo": 2,
+      "monto": "80.00",
+      "fecha_pago": "2025-10-21T18:00:00Z",
+      "estado": "COMPLETADO",
+      "created_at": "2025-10-21T18:00:00Z",
+      "updated_at": "2025-10-21T18:00:00Z"
+    }
+  },
+  {
+    "model": "messaging.consultacliente",
+    "pk": 1,
+    "fields": {
+      "cliente": 2,
+      "tecnico": 2,
+      "mensaje": "¿Puedo solicitar mantenimiento para una impresora?",
+      "respuesta": "Sí, realizamos ese tipo de servicio. Te contactaremos para coordinar la visita.",
+      "fecha_consulta": "2025-10-21T12:00:00Z",
+      "fecha_respuesta": "2025-10-21T13:00:00Z",
+      "created_at": "2025-10-21T12:00:00Z",
+      "updated_at": "2025-10-21T13:00:00Z"
+    }
+  },
+  {
+    "model": "messaging.consultacliente",
+    "pk": 2,
+    "fields": {
+      "cliente": 3,
+      "tecnico": 1,
+      "mensaje": "¿Cuánto tiempo toma reparar una pantalla de laptop?",
+      "respuesta": "Depende del modelo, pero generalmente entre 2-5 días hábiles.",
+      "fecha_consulta": "2025-10-22T08:30:00Z",
+      "fecha_respuesta": "2025-10-22T09:00:00Z",
+      "created_at": "2025-10-22T08:30:00Z",
+      "updated_at": "2025-10-22T09:00:00Z"
+    }
+  },
+  {
+    "model": "messaging.consultacliente",
+    "pk": 3,
+    "fields": {
+      "cliente": 1,
+      "tecnico": null,
+      "mensaje": "¿Ofrecen garantía en las reparaciones?",
+      "respuesta": "",
+      "fecha_consulta": "2025-10-22T10:00:00Z",
+      "fecha_respuesta": null,
+      "created_at": "2025-10-22T10:00:00Z",
+      "updated_at": "2025-10-22T10:00:00Z"
+    }
+  }
+]

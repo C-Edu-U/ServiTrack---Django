@@ -1,0 +1,369 @@
+:root { 
+    --gap: 1rem; 
+    --muted: #666; 
+    --bg: #f7f7f7; 
+    --primary: #007bff;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+}
+
+* { box-sizing: border-box; }
+body { 
+    margin: 0; 
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Navigation */
+.nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: var(--gap); 
+    padding: 1rem; 
+    background: #fff; 
+    border-bottom: 1px solid #eee; 
+    position: sticky; 
+    top: 0; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav a { 
+    text-decoration: none; 
+    color: #333; 
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.nav a:hover {
+    background-color: var(--bg);
+}
+
+.brand { 
+    font-weight: 600; 
+    font-size: 1.2rem;
+}
+
+.user {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Layout */
+.container { 
+    max-width: 1000px; 
+    margin: 1rem auto; 
+    padding: 0 1rem; 
+}
+
+.footer { 
+    padding: 1rem; 
+    text-align: center; 
+    color: var(--muted); 
+    background: var(--bg); 
+    margin-top: 2rem; 
+}
+
+/* Messages */
+.messages { 
+    list-style: none; 
+    padding: 0; 
+    margin: 1rem 0;
+}
+
+.messages li { 
+    padding: 0.75rem 1rem; 
+    margin: 0.5rem 0; 
+    border-radius: 6px; 
+    border-left: 4px solid;
+}
+
+.messages .success { 
+    background: #d4edda; 
+    color: #155724; 
+    border-left-color: var(--success);
+}
+
+.messages .error { 
+    background: #f8d7da; 
+    color: #721c24; 
+    border-left-color: var(--danger);
+}
+
+.messages .warning { 
+    background: #fff3cd; 
+    color: #856404; 
+    border-left-color: var(--warning);
+}
+
+.messages .info { 
+    background: #d1ecf1; 
+    color: #0c5460; 
+    border-left-color: var(--primary);
+}
+
+/* Grid and Cards */
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: var(--gap); 
+    margin: 1rem 0;
+}
+
+.card { 
+    display: block; 
+    padding: 1.5rem; 
+    border: 1px solid #eee; 
+    border-radius: 8px; 
+    background: #fff; 
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-success {
+    background: var(--success);
+}
+
+.btn-success:hover {
+    background: #1e7e34;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Lists */
+.list {
+    margin: 1rem 0;
+}
+
+.item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.item h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary);
+}
+
+.item h3 a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.item h3 a:hover {
+    text-decoration: underline;
+}
+
+.item p {
+    margin: 0.25rem 0;
+    color: var(--muted);
+}
+
+.actions {
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Detail views */
+.detail {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.detail p {
+    margin: 0.5rem 0;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail p:last-child {
+    border-bottom: none;
+}
+
+/* Filters */
+.filters {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.filters form {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Statistics */
+.stats {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.stats h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.stats h3 {
+    color: var(--muted);
+    margin: 1rem 0 0.5rem 0;
+}
+
+.stats ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.stats li {
+    margin: 0.25rem 0;
+}
+
+.tecnico-stats {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.pagination a {
+    padding: 0.5rem 1rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.pagination a:hover {
+    background: #0056b3;
+}
+
+.pagination span {
+    padding: 0.5rem 1rem;
+    background: var(--bg);
+    border-radius: 4px;
+}
+
+/* Message box for consultations */
+.message-box {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    white-space: pre-wrap;
+}
+
+/* Responsive */
+@media (max-width: 600px) { 
+    .nav { 
+        flex-wrap: wrap; 
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .container {
+        padding: 0 0.5rem;
+    }
+}

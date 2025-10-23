@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Crear Servicio</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="cliente">Cliente:</label>
+        <select name="cliente" id="cliente" required>
+            <option value="">Seleccionar cliente</option>
+            {% for cliente in clientes %}
+                <option value="{{ cliente.id }}">{{ cliente }} ({{ cliente.tipo }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="tecnico">Técnico:</label>
+        <select name="tecnico" id="tecnico" required>
+            <option value="">Seleccionar técnico</option>
+            {% for tecnico in tecnicos %}
+                <option value="{{ tecnico.id }}">{{ tecnico }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="equipo">Equipo:</label>
+        <select name="equipo" id="equipo" required>
+            <option value="">Seleccionar equipo</option>
+            {% for equipo in equipos %}
+                <option value="{{ equipo.id }}">{{ equipo }} - {{ equipo.cliente }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="tipo_servicio">Tipo de Servicio:</label>
+        <select name="tipo_servicio" id="tipo_servicio" required>
+            <option value="">Seleccionar tipo</option>
+            {% for tipo in tipos_servicio %}
+                <option value="{{ tipo.id }}">{{ tipo.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="descripcion_trabajo">Descripción del Trabajo:</label>
+        <textarea name="descripcion_trabajo" id="descripcion_trabajo"></textarea>
+    </div>
+    <div class="form-group">
+        <label for="costo">Costo:</label>
+        <input type="number" name="costo" id="costo" step="0.01" min="0">
+    </div>
+    <button type="submit">Crear Servicio</button>
+    <a href="{% url 'servicio_list' %}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

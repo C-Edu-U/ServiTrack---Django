@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reporte de Servicios</h1>
+<div class="filters">
+    <form method="get">
+        <input type="date" name="fecha_inicio" value="{{ fecha_inicio }}" placeholder="Fecha inicio">
+        <input type="date" name="fecha_fin" value="{{ fecha_fin }}" placeholder="Fecha fin">
+        <select name="tecnico">
+            <option value="">Todos los técnicos</option>
+            {% for tecnico in tecnicos %}
+                <option value="{{ tecnico.id }}" {% if tecnico_id == tecnico.id %}selected{% endif %}>{{ tecnico }}</option>
+            {% endfor %}
+        </select>
+        <select name="estado">
+            <option value="">Todos los estados</option>
+            {% for estado in estados %}
+                <option value="{{ estado }}" {% if estado == estado %}selected{% endif %}>{{ estado }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+</div>
+<div class="stats">
+    <h2>Estadísticas</h2>
+    <p><strong>Total de Servicios:</strong> {{ total_servicios }}</p>
+    <h3>Servicios por Estado:</h3>
+    <ul>
+        {% for item in servicios_por_estado %}
+            <li>{{ item.estado }}: {{ item.count }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Servicios por Técnico:</h3>
+    <ul>
+        {% for item in servicios_por_tecnico %}
+            <li>{{ item.tecnico__nombre }} {{ item.tecnico__apellido }}: {{ item.count }}</li>
+        {% endfor %}
+    </ul>
+</div>
+<div class="list">
+    <h2>Últimos Servicios</h2>
+    {% for servicio in servicios %}
+        <div class="item">
+            <h3>Servicio #{{ servicio.id }}</h3>
+            <p><strong>Cliente:</strong> {{ servicio.cliente }}</p>
+            <p><strong>Técnico:</strong> {{ servicio.tecnico }}</p>
+            <p><strong>Estado:</strong> {{ servicio.estado }}</p>
+            <p><strong>Fecha:</strong> {{ servicio.fecha_solicitud|date:"d/m/Y" }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

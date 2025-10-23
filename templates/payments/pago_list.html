@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Lista de Pagos</h1>
+<div class="actions">
+    <a href="{% url 'pago_create' %}" class="btn">Registrar Pago</a>
+</div>
+<div class="list">
+    {% for pago in page_obj %}
+        <div class="item">
+            <h3>Pago #{{ pago.id }}</h3>
+            <p><strong>Servicio:</strong> #{{ pago.servicio.id }} - {{ pago.servicio.cliente }}</p>
+            <p><strong>Método:</strong> {{ pago.metodo }}</p>
+            <p><strong>Monto:</strong> ${{ pago.monto }}</p>
+            <p><strong>Estado:</strong> {{ pago.estado }}</p>
+            <p><strong>Fecha:</strong> {{ pago.fecha_pago|date:"d/m/Y H:i" }}</p>
+        </div>
+    {% empty %}
+        <p>No hay pagos registrados.</p>
+    {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

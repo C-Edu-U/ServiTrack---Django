@@ -1,0 +1,16 @@
+# Django Framework
+Django>=5.0,<6.0
+
+# Database (SQLite is included with Python)
+# For production, consider:
+# psycopg2-binary>=2.9.0  # PostgreSQL
+# mysqlclient>=2.1.0      # MySQL
+
+# Development tools (optional)
+# django-debug-toolbar>=4.0.0
+# django-extensions>=3.2.0
+
+# Production dependencies (uncomment for production)
+# gunicorn>=20.1.0
+# whitenoise>=6.0.0
+# python-decouple>=3.8

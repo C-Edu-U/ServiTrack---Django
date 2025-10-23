@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reporte de Ingresos</h1>
+<div class="filters">
+    <form method="get">
+        <input type="date" name="fecha_inicio" value="{{ fecha_inicio }}" placeholder="Fecha inicio">
+        <input type="date" name="fecha_fin" value="{{ fecha_fin }}" placeholder="Fecha fin">
+        <select name="metodo">
+            <option value="">Todos los métodos</option>
+            {% for metodo in metodos %}
+                <option value="{{ metodo.id }}" {% if metodo_id == metodo.id %}selected{% endif %}>{{ metodo.nombre }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+</div>
+<div class="stats">
+    <h2>Estadísticas</h2>
+    <p><strong>Total de Ingresos:</strong> ${{ total_ingresos }}</p>
+    <h3>Ingresos por Método:</h3>
+    <ul>
+        {% for item in ingresos_por_metodo %}
+            <li>{{ item.metodo__nombre }}: ${{ item.total }} ({{ item.count }} pagos)</li>
+        {% endfor %}
+    </ul>
+    <h3>Ingresos Diarios (últimos 30 días):</h3>
+    <ul>
+        {% for item in ingresos_diarios %}
+            <li>{{ item.fecha }}: ${{ item.total }} ({{ item.count }} pagos)</li>
+        {% endfor %}
+    </ul>
+</div>
+<div class="list">
+    <h2>Últimos Pagos</h2>
+    {% for pago in pagos %}
+        <div class="item">
+            <h3>Pago #{{ pago.id }}</h3>
+            <p><strong>Servicio:</strong> #{{ pago.servicio.id }} - {{ pago.servicio.cliente }}</p>
+            <p><strong>Método:</strong> {{ pago.metodo }}</p>
+            <p><strong>Monto:</strong> ${{ pago.monto }}</p>
+            <p><strong>Fecha:</strong> {{ pago.fecha_pago|date:"d/m/Y" }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
