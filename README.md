@@ -14,7 +14,7 @@ Sistema Django para gestión de servicios técnicos con autenticación, permisos
 1. **Clonar el repositorio**
 ```bash
 git clone <URL_DEL_REPOSITORIO>
-cd UPDS
+cd ServiTrack---Django-main
 ```
 
 2. **Crear y activar entorno virtual**
