@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h1>Agregar Nuevo Equipo</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="cliente">Cliente:</label>
+            <select name="cliente" id="cliente" required>
+                <option value="">Seleccionar cliente...</option>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente.id }}">{{ cliente.nombre }} {{ cliente.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="tipo_equipo">Tipo de Equipo:</label>
+            <input type="text" name="tipo_equipo" id="tipo_equipo" required placeholder="Ej: Laptop, Desktop, Impresora, etc.">
+        </div>
+        
+        <div class="form-group">
+            <label for="marca">Marca:</label>
+            <input type="text" name="marca" id="marca" placeholder="Ej: Dell, HP, Lenovo, etc.">
+        </div>
+        
+        <div class="form-group">
+            <label for="modelo">Modelo:</label>
+            <input type="text" name="modelo" id="modelo" placeholder="Ej: Inspiron 15, ThinkPad X1, etc.">
+        </div>
+        
+        <div class="form-group">
+            <label for="numero_serie">Número de Serie:</label>
+            <input type="text" name="numero_serie" id="numero_serie" placeholder="Número de serie del equipo">
+        </div>
+        
+        <div class="form-group">
+            <label for="descripcion_problema">Descripción del Problema:</label>
+            <textarea name="descripcion_problema" id="descripcion_problema" rows="4" placeholder="Describe el problema que presenta el equipo..."></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Agregar Equipo</button>
+            <a href="{% url 'assets:equipo_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="list-container">
+    <div class="list-header">
+        <h1>Equipos para Reparar</h1>
+        <a href="{% url 'assets:equipo_create' %}" class="btn btn-primary">Agregar Nuevo Equipo</a>
+    </div>
+    
+    {% if equipos %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Tipo de Equipo</th>
+                        <th>Marca/Modelo</th>
+                        <th>Número de Serie</th>
+                        <th>Fecha de Ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for equipo in equipos %}
+                    <tr>
+                        <td>{{ equipo.cliente.nombre }} {{ equipo.cliente.apellido }}</td>
+                        <td>{{ equipo.tipo_equipo }}</td>
+                        <td>{{ equipo.marca }} {{ equipo.modelo }}</td>
+                        <td>{{ equipo.numero_serie|default:"-" }}</td>
+                        <td>{{ equipo.fecha_ingreso|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'assets:equipo_detail' equipo.pk %}" class="btn btn-sm btn-info">Ver Detalles</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No hay equipos registrados.</p>
+            <a href="{% url 'assets:equipo_create' %}" class="btn btn-primary">Agregar Primer Equipo</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

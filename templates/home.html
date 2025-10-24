@@ -3,8 +3,11 @@
 <h1>Bienvenido al Sistema de Registro de Servicios</h1>
 <p>Gestión completa de servicios técnicos</p>
 <div class="grid">
-    <a class="card" href="/admin/">Panel de administración</a>
+    {% if user.is_superuser %}
+        <a class="card" href="/admin/">Panel de administración</a>
+    {% endif %}
     <a class="card" href="/clientes/">Gestión de Clientes</a>
+    <a class="card" href="/equipos/">Gestión de Equipos</a>
     <a class="card" href="/servicios/">Gestión de Servicios</a>
     <a class="card" href="/pagos/">Gestión de Pagos</a>
     <a class="card" href="/consultas/">Consultas</a>

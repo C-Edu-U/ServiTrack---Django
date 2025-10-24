@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <h1>Detalles del Equipo</h1>
+        <div class="detail-actions">
+            <a href="{% url 'assets:equipo_list' %}" class="btn btn-secondary">Volver a la Lista</a>
+            <a href="{% url 'assets:equipo_create' %}" class="btn btn-primary">Agregar Otro Equipo</a>
+        </div>
+    </div>
+    
+    <div class="detail-content">
+        <div class="detail-section">
+            <h2>Información del Cliente</h2>
+            <p><strong>Nombre:</strong> {{ equipo.cliente.nombre }} {{ equipo.cliente.apellido }}</p>
+            <p><strong>Email:</strong> {{ equipo.cliente.email }}</p>
+            <p><strong>Teléfono:</strong> {{ equipo.cliente.telefono }}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h2>Información del Equipo</h2>
+            <p><strong>Tipo de Equipo:</strong> {{ equipo.tipo_equipo }}</p>
+            <p><strong>Marca:</strong> {{ equipo.marca|default:"No especificada" }}</p>
+            <p><strong>Modelo:</strong> {{ equipo.modelo|default:"No especificado" }}</p>
+            <p><strong>Número de Serie:</strong> {{ equipo.numero_serie|default:"No especificado" }}</p>
+        </div>
+        
+        {% if equipo.descripcion_problema %}
+        <div class="detail-section">
+            <h2>Descripción del Problema</h2>
+            <p>{{ equipo.descripcion_problema }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="detail-section">
+            <h2>Información de Registro</h2>
+            <p><strong>Fecha de Ingreso:</strong> {{ equipo.fecha_ingreso|date:"d/m/Y H:i" }}</p>
+            <p><strong>Última Actualización:</strong> {{ equipo.updated_at|date:"d/m/Y H:i" }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
