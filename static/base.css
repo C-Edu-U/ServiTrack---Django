@@ -575,3 +575,18 @@ body {
         flex-direction: column;
     }
 }
+/* Agrega esto a tu archivo static/base.css si no lo tienes */
+.link-button {
+    background: none;
+    border: none;
+    color: white; /* O el color de tus enlaces */
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    vertical-align: baseline; /* Alinea el botón con el texto circundante */
+}
+
+.link-button:hover {
+    text-decoration: none; /* O el efecto hover que prefieras */
+}

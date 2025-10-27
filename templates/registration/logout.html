@@ -1,14 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="logout-container">
-    <h1>¿Estás seguro de que quieres salir?</h1>
-    <p>Has iniciado sesión como: <strong>{{ user.username }}</strong></p>
-    <div class="logout-actions">
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger">Sí, salir</button>
-        </form>
-        <a href="{% url 'core_home' %}" class="btn btn-secondary">Cancelar</a>
-    </div>
+    <h1>Has cerrado sesión</h1>
+    <p>Tu sesión ha finalizado correctamente. ¡Esperamos verte pronto!</p>
+    <a href="{% url 'login' %}" class="btn btn-primary">Volver a ingresar</a>
 </div>
 {% endblock %}

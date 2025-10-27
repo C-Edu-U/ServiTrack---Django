@@ -18,7 +18,10 @@
             {% endif %}
             {% if user.is_authenticated %}
                 <span class="user">{{ user.username }}</span>
-                <a href="/logout/">Salir</a>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Salir</button>
+                </form>
             {% else %}
                 <a href="/login/">Ingresar</a>
             {% endif %}
@@ -37,5 +40,3 @@
     <footer class="footer">&copy; {% now "Y" %} Servicios</footer>
 </body>
 </html>
-
-
